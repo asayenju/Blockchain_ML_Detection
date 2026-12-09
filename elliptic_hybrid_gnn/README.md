@@ -4,7 +4,7 @@ Detects malicious Ethereum contracts in the
 [Forta malicious smart contract dataset](https://huggingface.co/datasets/forta/malicious-smart-contract-dataset)
 (139,600 contracts, only 149 malicious), using the Inspection-L recipe
 ([Lo et al.](https://arxiv.org/abs/2203.10465)): a GIN graph encoder trained without labels
-(Deep Graph Infomax) plus a classifier, compared with an SVM and plain XGBoost.
+(Deep Graph Infomax) plus an XGBoost classifier.
 
 ## Files
 
