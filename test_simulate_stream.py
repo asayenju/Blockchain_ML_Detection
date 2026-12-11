@@ -1,9 +1,13 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from sklearn.decomposition import TruncatedSVD
-from sklearn.feature_extraction.text import HashingVectorizer
+from sklearn.feature_extraction.text import HashingVectorizer, TfidfVectorizer
 from sklearn.preprocessing import StandardScaler, normalize
+from sklearn.svm import LinearSVC
 
 import simulate_stream as sim
 
@@ -45,6 +49,25 @@ class DetectTest(unittest.TestCase):
         stream = [("0xa", DOCS[0], 0), ("0xb", DOCS[1], 1)]
         got = list(sim.detect(stream, b))
         self.assertEqual([(a, f, l) for a, _, f, l in got], [("0xa", False, 0), ("0xb", True, 1)])
+
+
+class LinearSvmTest(unittest.TestCase):
+    def test_svm_bundle_scores_with_the_decision_function(self):
+        vec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, lowercase=False)
+        ops = [" ".join(sim.opcodes(d)) for d in DOCS]
+        model = LinearSVC().fit(vec.fit_transform(ops), [0, 1, 0])
+        bundle = {"vectorizer": vec, "model": model, "threshold": 0.0}
+        got = list(sim.detect([("0xa", DOCS[0], 0), ("0xb", DOCS[1], 1)], bundle))
+        self.assertEqual([f for _, _, f, _ in got], [False, True])
+
+
+class ContractsFileTest(unittest.TestCase):
+    def test_reads_raw_opcode_column_and_fills_missing_fields(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "c.csv"
+            pd.DataFrame({"decompiled_opcodes": [DOCS[0], "", DOCS[1]]}).to_csv(path, index=False)
+            stream = list(sim.make_stream(sim.read_contracts(path)))
+        self.assertEqual(stream, [("contract_0", DOCS[0], None), ("contract_2", DOCS[1], None)])
 
 
 class SummaryTest(unittest.TestCase):
