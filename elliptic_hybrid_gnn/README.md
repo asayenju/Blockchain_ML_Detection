@@ -12,6 +12,7 @@ How it was implemented:
    neighbours by bytecode similarity.
 3. **GNN embedding.** A GIN encoder is trained on that graph with Deep Graph Infomax, which never sees a label: it
    learns to tell the real graph from a shuffled one, so each contract gets an embedding of itself and its neighbours.
-4. **Classifier.** XGBoost is trained on the opcode features alone and on opcode features + embedding, with the
-   imbalance handled by `scale_pos_weight`. The opcode-only model is the one saved, because a newly
-   deployed contract has no graph neighbours yet.
+4. **Classifier.** XGBoost is trained on opcode features + embedding (XGB hybrid), with the
+   imbalance handled by `scale_pos_weight`.
+5. **Saved for the stream.** The last cell saves XGB hybrid (opcode features + GNN embedding) with its threshold,
+   the GNN embedding of each stream-sample contract, and `metrics.json` with the test-split scores.

@@ -3,12 +3,15 @@
 Name the model as the first argument (each model's notebook produces its zip; the zip lives in that model's
 folder). By default the stream is the sample of held-out contracts saved inside that zip, which the model
 never trained on. Use --contracts to stream your own contracts instead, and --shuffle to change the order.
-A brand-new contract has no graph neighbours yet, so every model scores it from its opcodes alone.
+
+The gnn model is graph-based: XGBoost on a contract's opcode features plus its GNN embedding. The embeddings
+were computed in the notebook for the contracts in the held-out sample only, so gnn streams that sample and
+cannot score other contracts. The random forest and linear SVM score any contract from its opcodes alone.
 
     python simulate_stream.py gnn                              # live view, Ctrl-C for the summary
     python simulate_stream.py random_forest --alerts-only
     python simulate_stream.py linear_svm --delay 0 --alerts-only
-    python simulate_stream.py gnn --contracts my_contracts.csv     # your own contracts
+    python simulate_stream.py random_forest --contracts my_contracts.csv   # your own contracts
     python simulate_stream.py gnn --shuffle 7 --limit 200          # a different random stream of 200
 """
 
@@ -71,18 +74,31 @@ def featurize(ops_text, bundle):
     return bundle["scaler"].transform(row).astype(np.float32)
 
 
-def score(ops_text, bundle):
-    """The model's malicious score for one contract: a probability, or the SVM's signed distance."""
+class NotInGraph(Exception):
+    """A graph-based model was asked to score a contract that has no saved GNN embedding."""
+
+
+def score(ops_text, bundle, address=None):
+    """The model's malicious score for one contract: a probability, or the SVM's signed distance.
+
+    A graph-based bundle (one with "embeddings") appends the contract's saved GNN embedding, looked up by
+    address, to its opcode features, the same layout as the notebook's XGB hybrid.
+    """
     if "vectorizer" in bundle:
         x = bundle["vectorizer"].transform([" ".join(opcodes(ops_text))])
         return float(bundle["model"].decision_function(x)[0])
-    return float(bundle["model"].predict_proba(featurize(ops_text, bundle))[0, 1])
+    x = featurize(ops_text, bundle)
+    if "embeddings" in bundle:
+        if address not in bundle["embeddings"]:
+            raise NotInGraph(address)
+        x = np.hstack([x, bundle["embeddings"][address].reshape(1, -1)]).astype(np.float32)
+    return float(bundle["model"].predict_proba(x)[0, 1])
 
 
 def detect(stream, bundle):
     """Score each contract as it arrives: yield (address, score, flagged, label)."""
     for address, ops_text, label in stream:
-        s = score(ops_text, bundle)
+        s = score(ops_text, bundle, address)
         yield address, s, s >= bundle["threshold"], label
 
 
@@ -161,12 +177,19 @@ def main():
     source = "held-out"
     if args.contracts:
         contracts, source = read_contracts(args.contracts), Path(args.contracts).name
+    if "embeddings" in bundle:
+        missing = int((~contracts["contract_address"].isin(bundle["embeddings"].keys())).sum())
+        if missing:
+            raise SystemExit(f"{missing:,} of {len(contracts):,} contracts have no GNN embedding. This graph-based "
+                             "model can only score contracts that were in its graph: drop --contracts to stream "
+                             "its held-out sample, or use random_forest or linear_svm for other contracts.")
     if args.shuffle is not None:
         contracts = contracts.sample(frac=1, random_state=args.shuffle).reset_index(drop=True)
 
     names = {1: "malicious", 0: "benign", None: "unknown"}
     tally = Tally()
-    print(f"Model {args.model}: streaming {len(contracts):,} {source} contracts, "
+    kind = "graph-based: opcode features + GNN embedding" if "embeddings" in bundle else "opcode features only"
+    print(f"Model {args.model} ({kind}): streaming {len(contracts):,} {source} contracts, "
           f"flagging scores of {bundle['threshold']:.3f} and above\n")
     try:
         for address, s, flagged, label in detect(make_stream(contracts), bundle):

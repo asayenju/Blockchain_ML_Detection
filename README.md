@@ -75,18 +75,22 @@ python simulate_stream.py random_forest                      # the model is requ
 python simulate_stream.py linear_svm --alerts-only           # print only flagged contracts
 python simulate_stream.py gnn --delay 0 --alerts-only        # the whole stream without pauses
 python simulate_stream.py gnn --shuffle 7 --limit 200        # a different random stream of 200 contracts
-python simulate_stream.py gnn --contracts my_contracts.csv   # stream your own contracts
+python simulate_stream.py random_forest --contracts my_contracts.csv   # stream your own contracts
 python simulate_stream.py path/to/other_model.zip            # any zip the notebooks produce
 ```
 
-`gnn` is the XGBoost classifier saved by `elliptic_hybrid_gnn/`. By default the stream is the held-out sample inside the chosen model's zip, so the summary at the end is an honest
+`gnn` is the graph-based model saved by `elliptic_hybrid_gnn/`: XGBoost on a contract's opcode features plus its
+GNN embedding. By default the stream is the held-out sample inside the chosen model's zip, so the summary at the end is an honest
 estimate. With only 25 malicious contracts in it, expect noisy numbers.
 
 `--contracts` takes a `.csv` or `.parquet` file with an `ops` or `decompiled_opcodes` column (raw opcode text is
 fine; operands are stripped). `contract_address` and `malicious` (1 or 0) are optional; without labels the summary
 shows how many were flagged but not accuracy.
 
-A new contract has no graph neighbours yet, so every model scores it from its opcodes alone. The score is a
+The GNN embeddings were computed in the notebook, where every held-out contract was a node of the graph (the
+encoder never saw their labels). The zip carries the embeddings of the stream-sample contracts only, so `gnn`
+streams that sample and refuses `--contracts`; use `random_forest` or `linear_svm`, which score any contract from
+its opcodes alone, for your own contracts. The score is a
 probability for XGBoost and the random forest, and the SVM's signed distance from its boundary for the linear SVM
 (it can be negative). A contract is flagged when its score is at or above the model's saved threshold.
 
@@ -94,6 +98,6 @@ Results on the default held-out stream (1,525 contracts, 25 malicious):
 
 | Model | Caught | Missed | False alarms |
 |---|---|---|---|
-| `gnn` (XGBoost) | 21 | 4 | 0 |
+| `gnn` (XGBoost + GNN embedding) | 21 | 4 | 0 |
 | `random_forest` | 19 | 6 | 1 |
 | `linear_svm` | 21 | 4 | 0 |

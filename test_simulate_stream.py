@@ -51,6 +51,32 @@ class DetectTest(unittest.TestCase):
         self.assertEqual([(a, f, l) for a, _, f, l in got], [("0xa", False, 0), ("0xb", True, 1)])
 
 
+class ScoreByEmbedding:
+    """Stand-in hybrid classifier: the 'malicious' probability comes from the last column, the GNN embedding."""
+
+    def predict_proba(self, x):
+        p = 1 / (1 + np.exp(-x[:, -1]))
+        return np.column_stack([1 - p, p])
+
+
+class GraphModelTest(unittest.TestCase):
+    def make_graph_bundle(self):
+        b = make_bundle()
+        b["model"] = ScoreByEmbedding()
+        b["embeddings"] = {"0xa": np.array([0.0, -5.0], dtype=np.float32), "0xb": np.array([0.0, 5.0], dtype=np.float32)}
+        return b
+
+    def test_scores_from_the_embedding_appended_to_the_opcode_features(self):
+        b = self.make_graph_bundle()
+        # Same bytecode for both: only the embedding, looked up by address, separates them.
+        got = list(sim.detect([("0xa", DOCS[1], 0), ("0xb", DOCS[1], 1)], b))
+        self.assertEqual([f for _, _, f, _ in got], [False, True])
+
+    def test_a_contract_outside_the_graph_is_refused(self):
+        with self.assertRaises(sim.NotInGraph):
+            sim.score(DOCS[0], self.make_graph_bundle(), "0xnew")
+
+
 class LinearSvmTest(unittest.TestCase):
     def test_svm_bundle_scores_with_the_decision_function(self):
         vec = TfidfVectorizer(tokenizer=str.split, token_pattern=None, lowercase=False)
