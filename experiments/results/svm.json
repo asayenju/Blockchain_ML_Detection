@@ -1,0 +1,270 @@
+{
+  "protocol_version": "experiments-v2",
+  "run_date": "2026-12-18",
+  "dgi_epochs": null,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "seed": 0,
+      "model": "LinearSVM",
+      "C": 10.0,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.9130434782608695,
+      "pr_auc": 0.9599862426995458,
+      "roc_auc": 0.9991099916036944,
+      "threshold": 0.3893381889926978,
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "tn": 2382,
+      "runtime_seconds": {
+        "data_loading": 176.15882258300553,
+        "tfidf_fit": 145.5582711249881,
+        "model_train": 30.78587087499909,
+        "inference_per_contract_ms": 10.030354434979992
+      }
+    },
+    {
+      "seed": 1,
+      "model": "LinearSVM",
+      "C": 10.0,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.9130434782608695,
+      "pr_auc": 0.9599862426995458,
+      "roc_auc": 0.9991099916036944,
+      "threshold": 0.3893379399121435,
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "tn": 2382,
+      "runtime_seconds": {
+        "data_loading": 176.15882258300553,
+        "tfidf_fit": 145.5582711249881,
+        "model_train": 36.24157662500511,
+        "inference_per_contract_ms": 10.032204940591447
+      }
+    },
+    {
+      "seed": 2,
+      "model": "LinearSVM",
+      "C": 10.0,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.9130434782608695,
+      "pr_auc": 0.9599862426995458,
+      "roc_auc": 0.9991099916036944,
+      "threshold": 0.38933824737877937,
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "tn": 2382,
+      "runtime_seconds": {
+        "data_loading": 176.15882258300553,
+        "tfidf_fit": 145.5582711249881,
+        "model_train": 31.468025125010172,
+        "inference_per_contract_ms": 10.03296272995068
+      }
+    }
+  ],
+  "mean": {
+    "precision": 1.0,
+    "recall": 0.84,
+    "f1": 0.9130434782608695,
+    "pr_auc": 0.9599862426995459,
+    "roc_auc": 0.9991099916036944
+  },
+  "std": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 1.1102230246251565e-16,
+    "roc_auc": 0.0
+  },
+  "split_counts": {
+    "train": {
+      "contracts": 7219,
+      "malicious": 76
+    },
+    "val": {
+      "contracts": 2407,
+      "malicious": 26
+    },
+    "test": {
+      "contracts": 2407,
+      "malicious": 25
+    }
+  },
+  "top_ngrams_seed0": {
+    "positive_top20": [
+      {
+        "ngram": "POP",
+        "weight": 3.1230067550293157
+      },
+      {
+        "ngram": "POP POP",
+        "weight": 3.0283363892836648
+      },
+      {
+        "ngram": "PUSH16 AND",
+        "weight": 2.6115606795746404
+      },
+      {
+        "ngram": "PUSH20",
+        "weight": 2.286944573580166
+      },
+      {
+        "ngram": "POP POP POP POP",
+        "weight": 1.971839245838847
+      },
+      {
+        "ngram": "SHA3 PUSH1 ADD PUSH1",
+        "weight": 1.9505839590363925
+      },
+      {
+        "ngram": "EXP SWAP1 DIV PUSH16",
+        "weight": 1.9172777119935034
+      },
+      {
+        "ngram": "POP POP POP",
+        "weight": 1.908879395436169
+      },
+      {
+        "ngram": "POP PUSH2 PUSH2 CALLDATASIZE",
+        "weight": 1.8599982312289907
+      },
+      {
+        "ngram": "SWAP1 DIV PUSH16 AND",
+        "weight": 1.8479104588174617
+      },
+      {
+        "ngram": "SWAP1 DIV PUSH16",
+        "weight": 1.8479104588174617
+      },
+      {
+        "ngram": "DIV PUSH16 AND",
+        "weight": 1.8356671807241807
+      },
+      {
+        "ngram": "DIV PUSH16",
+        "weight": 1.8303083974966368
+      },
+      {
+        "ngram": "PUSH1 SHA3 PUSH1 ADD",
+        "weight": 1.790768347458643
+      },
+      {
+        "ngram": "JUMP JUMPDEST PUSH20 AND",
+        "weight": 1.682394784484614
+      },
+      {
+        "ngram": "JUMPDEST PUSH20 AND",
+        "weight": 1.681982116890755
+      },
+      {
+        "ngram": "PUSH16 AND ADD SWAP3",
+        "weight": 1.6327833909340561
+      },
+      {
+        "ngram": "DIV PUSH16 AND ADD",
+        "weight": 1.6238220089322273
+      },
+      {
+        "ngram": "PUSH16 AND ADD",
+        "weight": 1.6178477566221667
+      },
+      {
+        "ngram": "PUSH20 PUSH20 AND PUSH4",
+        "weight": 1.5676579831994961
+      }
+    ],
+    "negative_top20": [
+      {
+        "ngram": "PUSH2 JUMP JUMPDEST PUSH1",
+        "weight": -2.39306621017256
+      },
+      {
+        "ngram": "DUP2",
+        "weight": -2.1219411535081467
+      },
+      {
+        "ngram": "JUMP JUMPDEST PUSH1",
+        "weight": -2.0171404826411443
+      },
+      {
+        "ngram": "PUSH32",
+        "weight": -1.9577785573254192
+      },
+      {
+        "ngram": "POP PUSH2 PUSH1 DUP1",
+        "weight": -1.8403316189356276
+      },
+      {
+        "ngram": "DUP2 MSTORE PUSH1",
+        "weight": -1.659045132244033
+      },
+      {
+        "ngram": "JUMPDEST POP PUSH2 PUSH1",
+        "weight": -1.6540621351449307
+      },
+      {
+        "ngram": "SHA3",
+        "weight": -1.6342054347342567
+      },
+      {
+        "ngram": "SWAP1",
+        "weight": -1.5992900025797572
+      },
+      {
+        "ngram": "RETURN JUMPDEST CALLVALUE DUP1",
+        "weight": -1.4128939793669264
+      },
+      {
+        "ngram": "REVERT JUMPDEST POP PUSH2",
+        "weight": -1.357399357097605
+      },
+      {
+        "ngram": "DUP2 MSTORE",
+        "weight": -1.3394807314396575
+      },
+      {
+        "ngram": "MSTORE",
+        "weight": -1.2433923224242074
+      },
+      {
+        "ngram": "JUMPDEST PUSH1",
+        "weight": -1.2245036238436524
+      },
+      {
+        "ngram": "JUMPDEST POP PUSH2",
+        "weight": -1.1786082994768756
+      },
+      {
+        "ngram": "JUMP JUMPDEST PUSH32",
+        "weight": -1.1664141885370523
+      },
+      {
+        "ngram": "PUSH8 AND",
+        "weight": -1.1648700275861164
+      },
+      {
+        "ngram": "SWAP1 RETURN JUMPDEST CALLVALUE",
+        "weight": -1.1550137472093975
+      },
+      {
+        "ngram": "PUSH1 ADD SWAP1 DUP2",
+        "weight": -1.1215602825072757
+      },
+      {
+        "ngram": "RETURN JUMPDEST CALLVALUE",
+        "weight": -1.1192173027411667
+      }
+    ]
+  },
+  "notes": "LinearSVC with TF-IDF (1-4 opcode n-grams), class_weight=balanced, threshold chosen by val F1."
+}
