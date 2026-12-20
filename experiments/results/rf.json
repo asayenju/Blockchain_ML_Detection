@@ -1,0 +1,153 @@
+{
+  "protocol_version": "experiments-v2",
+  "run_date": "2026-12-20",
+  "dgi_epochs": 150,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "precision": 0.8846153846153846,
+      "recall": 0.92,
+      "f1": 0.9019607843137255,
+      "pr_auc": 0.9339090197459023,
+      "roc_auc": 0.9980352644836272,
+      "model": "RF raw",
+      "seed": 0,
+      "threshold": 0.205,
+      "tp": 23,
+      "fp": 3,
+      "fn": 2,
+      "tn": 2379,
+      "runtime_seconds": {}
+    },
+    {
+      "precision": 0.7058823529411765,
+      "recall": 0.96,
+      "f1": 0.8135593220338984,
+      "pr_auc": 0.964658518293301,
+      "roc_auc": 0.9991603694374476,
+      "model": "RF hybrid",
+      "seed": 0,
+      "threshold": 0.16223258085725886,
+      "tp": 24,
+      "fp": 10,
+      "fn": 1,
+      "tn": 2372,
+      "runtime_seconds": {}
+    },
+    {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "pr_auc": 0.9319584777866317,
+      "roc_auc": 0.9983123425692695,
+      "model": "RF raw",
+      "seed": 1,
+      "threshold": 0.3933333333333333,
+      "tp": 15,
+      "fp": 0,
+      "fn": 10,
+      "tn": 2382,
+      "runtime_seconds": {}
+    },
+    {
+      "precision": 0.8518518518518519,
+      "recall": 0.92,
+      "f1": 0.8846153846153846,
+      "pr_auc": 0.9598111164198122,
+      "roc_auc": 0.9994122586062132,
+      "model": "RF hybrid",
+      "seed": 1,
+      "threshold": 0.21658817199927222,
+      "tp": 23,
+      "fp": 4,
+      "fn": 2,
+      "tn": 2378,
+      "runtime_seconds": {}
+    },
+    {
+      "precision": 0.9444444444444444,
+      "recall": 0.68,
+      "f1": 0.7906976744186046,
+      "pr_auc": 0.9322256821495214,
+      "roc_auc": 0.9987237615449203,
+      "model": "RF raw",
+      "seed": 2,
+      "threshold": 0.315,
+      "tp": 17,
+      "fp": 1,
+      "fn": 8,
+      "tn": 2381,
+      "runtime_seconds": {}
+    },
+    {
+      "precision": 0.8214285714285714,
+      "recall": 0.92,
+      "f1": 0.8679245283018868,
+      "pr_auc": 0.9475186457942193,
+      "roc_auc": 0.9990764063811923,
+      "model": "RF hybrid",
+      "seed": 2,
+      "threshold": 0.19630857406816649,
+      "tp": 23,
+      "fp": 5,
+      "fn": 2,
+      "tn": 2377,
+      "runtime_seconds": {}
+    }
+  ],
+  "mean": {
+    "RF hybrid": {
+      "precision": 0.7930542587405333,
+      "recall": 0.9333333333333332,
+      "f1": 0.85536641165039,
+      "pr_auc": 0.9573294268357775,
+      "roc_auc": 0.9992163448082844,
+      "threshold": 0.19170977564156585
+    },
+    "RF raw": {
+      "precision": 0.943019943019943,
+      "recall": 0.7333333333333334,
+      "f1": 0.81421948624411,
+      "pr_auc": 0.9326977265606852,
+      "roc_auc": 0.998357122865939,
+      "threshold": 0.30444444444444446
+    }
+  },
+  "std": {
+    "RF hybrid": {
+      "precision": 0.07701038805542625,
+      "recall": 0.023094010767584956,
+      "f1": 0.037155359341156616,
+      "pr_auc": 0.008835320860886932,
+      "roc_auc": 0.00017478303941773028,
+      "threshold": 0.027468059311240193
+    },
+    "RF raw": {
+      "precision": 0.057705496012903416,
+      "recall": 0.16653327995729067,
+      "f1": 0.07866369376006005,
+      "pr_auc": 0.0010574842449427267,
+      "roc_auc": 0.00034642604850044606,
+      "threshold": 0.09460933318613934
+    }
+  },
+  "split_counts": {
+    "train": {
+      "contracts": 7219,
+      "malicious": 76
+    },
+    "val": {
+      "contracts": 2407,
+      "malicious": 26
+    },
+    "test": {
+      "contracts": 2407,
+      "malicious": 25
+    }
+  },
+  "notes": "Transductive: test-node features and edges are in the DGI graph; their labels are not used in DGI training."
+}

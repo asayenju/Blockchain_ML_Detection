@@ -1,0 +1,153 @@
+{
+  "protocol_version": "experiments-v2",
+  "run_date": "2026-12-19",
+  "dgi_epochs": 150,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "model": "XGB hybrid",
+      "seed": 0,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.9130434782608695,
+      "pr_auc": 0.9822222222222223,
+      "roc_auc": 0.999664147774979,
+      "threshold": 0.8592761754989624,
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "tn": 2382,
+      "runtime_seconds": {}
+    },
+    {
+      "model": "XGB hybrid",
+      "seed": 1,
+      "precision": 0.9565217391304348,
+      "recall": 0.88,
+      "f1": 0.9166666666666666,
+      "pr_auc": 0.9784724637681161,
+      "roc_auc": 0.9996137699412257,
+      "threshold": 0.8293544054031372,
+      "tp": 22,
+      "fp": 1,
+      "fn": 3,
+      "tn": 2381,
+      "runtime_seconds": {}
+    },
+    {
+      "model": "XGB hybrid",
+      "seed": 2,
+      "precision": 0.9130434782608695,
+      "recall": 0.84,
+      "f1": 0.875,
+      "pr_auc": 0.9666566308243729,
+      "roc_auc": 0.9994794290512174,
+      "threshold": 0.7147574424743652,
+      "tp": 21,
+      "fp": 2,
+      "fn": 4,
+      "tn": 2380,
+      "runtime_seconds": {}
+    },
+    {
+      "model": "XGB opcode only",
+      "seed": 0,
+      "precision": 1.0,
+      "recall": 0.84,
+      "f1": 0.9130434782608695,
+      "pr_auc": 0.9694915113871638,
+      "roc_auc": 0.9995130142737195,
+      "threshold": 0.8866374492645264,
+      "tp": 21,
+      "fp": 0,
+      "fn": 4,
+      "tn": 2382,
+      "runtime_seconds": {}
+    },
+    {
+      "model": "XGB opcode only",
+      "seed": 1,
+      "precision": 1.0,
+      "recall": 0.88,
+      "f1": 0.9361702127659575,
+      "pr_auc": 0.9685318444995865,
+      "roc_auc": 0.9994122586062133,
+      "threshold": 0.8970308303833008,
+      "tp": 22,
+      "fp": 0,
+      "fn": 3,
+      "tn": 2382,
+      "runtime_seconds": {}
+    },
+    {
+      "model": "XGB opcode only",
+      "seed": 2,
+      "precision": 0.9545454545454546,
+      "recall": 0.84,
+      "f1": 0.8936170212765957,
+      "pr_auc": 0.9676227317675785,
+      "roc_auc": 0.9994794290512174,
+      "threshold": 0.9627972841262817,
+      "tp": 21,
+      "fp": 1,
+      "fn": 4,
+      "tn": 2381,
+      "runtime_seconds": {}
+    }
+  ],
+  "mean": {
+    "XGB hybrid": {
+      "precision": 0.9565217391304348,
+      "recall": 0.8533333333333333,
+      "f1": 0.9015700483091788,
+      "pr_auc": 0.9757837722715704,
+      "roc_auc": 0.9995857822558074,
+      "threshold": 0.8011293411254883
+    },
+    "XGB opcode only": {
+      "precision": 0.9848484848484849,
+      "recall": 0.8533333333333333,
+      "f1": 0.9142769041011409,
+      "pr_auc": 0.9685486958847763,
+      "roc_auc": 0.9994682339770501,
+      "threshold": 0.9154885212580363
+    }
+  },
+  "std": {
+    "XGB hybrid": {
+      "precision": 0.043478260869565244,
+      "recall": 0.023094010767585053,
+      "f1": 0.02308153967828064,
+      "pr_auc": 0.008123650987326982,
+      "roc_auc": 9.548682960667193e-05,
+      "threshold": 0.07628175888681879
+    },
+    "XGB opcode only": {
+      "precision": 0.026243194054073875,
+      "recall": 0.023094010767585053,
+      "f1": 0.021303392475381933,
+      "pr_auc": 0.0009345037686020688,
+      "roc_auc": 5.130227478256423e-05,
+      "threshold": 0.041298848360007974
+    }
+  },
+  "split_counts": {
+    "train": {
+      "contracts": 7219,
+      "malicious": 76
+    },
+    "val": {
+      "contracts": 2407,
+      "malicious": 26
+    },
+    "test": {
+      "contracts": 2407,
+      "malicious": 25
+    }
+  },
+  "notes": "Rebuilt from metrics.json inside contract_model.zip, not written by the notebook. Scores are from that run. dgi_epochs and seeds come from the notebook source, split_counts from the protocol. Runtimes and feature importance are not available. Transductive: test-node features and edges are in the DGI graph; their labels are not used in DGI training."
+}
