@@ -98,6 +98,6 @@ Results on the default held-out stream (1,525 contracts, 25 malicious):
 
 | Model | Caught | Missed | False alarms |
 |---|---|---|---|
-| `gnn` (XGBoost + GNN embedding) | 21 | 4 | 0 |
-| `random_forest` | 19 | 6 | 1 |
+| `gnn` (XGBoost + GNN embedding) | 21 | 4 | 2 |
+| `random_forest` | 23 | 2 | 3 |
 | `linear_svm` | 21 | 4 | 0 |
