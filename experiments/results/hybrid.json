@@ -9,8 +9,8 @@
   ],
   "per_seed": [
     {
-      "model": "XGB hybrid",
       "seed": 0,
+      "model": "XGB hybrid",
       "precision": 1.0,
       "recall": 0.84,
       "f1": 0.9130434782608695,
@@ -21,11 +21,13 @@
       "fp": 0,
       "fn": 4,
       "tn": 2382,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 9.937576532363892
+      }
     },
     {
-      "model": "XGB hybrid",
       "seed": 1,
+      "model": "XGB hybrid",
       "precision": 0.9565217391304348,
       "recall": 0.88,
       "f1": 0.9166666666666666,
@@ -36,11 +38,13 @@
       "fp": 1,
       "fn": 3,
       "tn": 2381,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 8.921544551849365
+      }
     },
     {
-      "model": "XGB hybrid",
       "seed": 2,
+      "model": "XGB hybrid",
       "precision": 0.9130434782608695,
       "recall": 0.84,
       "f1": 0.875,
@@ -51,11 +55,13 @@
       "fp": 2,
       "fn": 4,
       "tn": 2380,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 10.147316694259644
+      }
     },
     {
-      "model": "XGB opcode only",
       "seed": 0,
+      "model": "XGB opcode only",
       "precision": 1.0,
       "recall": 0.84,
       "f1": 0.9130434782608695,
@@ -66,11 +72,13 @@
       "fp": 0,
       "fn": 4,
       "tn": 2382,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 5.666232347488403
+      }
     },
     {
-      "model": "XGB opcode only",
       "seed": 1,
+      "model": "XGB opcode only",
       "precision": 1.0,
       "recall": 0.88,
       "f1": 0.9361702127659575,
@@ -81,11 +89,13 @@
       "fp": 0,
       "fn": 3,
       "tn": 2382,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 6.251020193099976
+      }
     },
     {
-      "model": "XGB opcode only",
       "seed": 2,
+      "model": "XGB opcode only",
       "precision": 0.9545454545454546,
       "recall": 0.84,
       "f1": 0.8936170212765957,
@@ -96,13 +106,15 @@
       "fp": 1,
       "fn": 4,
       "tn": 2381,
-      "runtime_seconds": {}
+      "runtime_seconds": {
+        "xgb_training": 6.099483966827393
+      }
     }
   ],
   "mean": {
     "XGB hybrid": {
-      "precision": 0.9565217391304348,
-      "recall": 0.8533333333333333,
+      "precision": 0.9565217391304347,
+      "recall": 0.8533333333333334,
       "f1": 0.9015700483091788,
       "pr_auc": 0.9757837722715704,
       "roc_auc": 0.9995857822558074,
@@ -110,8 +122,8 @@
     },
     "XGB opcode only": {
       "precision": 0.9848484848484849,
-      "recall": 0.8533333333333333,
-      "f1": 0.9142769041011409,
+      "recall": 0.8533333333333334,
+      "f1": 0.914276904101141,
       "pr_auc": 0.9685486958847763,
       "roc_auc": 0.9994682339770501,
       "threshold": 0.9154885212580363
@@ -120,18 +132,18 @@
   "std": {
     "XGB hybrid": {
       "precision": 0.043478260869565244,
-      "recall": 0.023094010767585053,
+      "recall": 0.02309401076758505,
       "f1": 0.02308153967828064,
-      "pr_auc": 0.008123650987326982,
+      "pr_auc": 0.008123650987326984,
       "roc_auc": 9.548682960667193e-05,
       "threshold": 0.07628175888681879
     },
     "XGB opcode only": {
       "precision": 0.026243194054073875,
-      "recall": 0.023094010767585053,
+      "recall": 0.02309401076758505,
       "f1": 0.021303392475381933,
       "pr_auc": 0.0009345037686020688,
-      "roc_auc": 5.130227478256423e-05,
+      "roc_auc": 5.1302274782564233e-05,
       "threshold": 0.041298848360007974
     }
   },
@@ -149,5 +161,16 @@
       "malicious": 25
     }
   },
-  "notes": "Rebuilt from metrics.json inside contract_model.zip, not written by the notebook. Scores are from that run. dgi_epochs and seeds come from the notebook source, split_counts from the protocol. Runtimes and feature importance are not available. Transductive: test-node features and edges are in the DGI graph; their labels are not used in DGI training."
+  "feature_importance_grouped": {
+    "XGB hybrid": {
+      "SVD_256": 0.6280494928359985,
+      "hand_27": 0.15078112483024597,
+      "GNN_256": 0.22116941213607788
+    },
+    "XGB opcode only": {
+      "SVD_256": 0.820877194404602,
+      "hand_27": 0.17912282049655914
+    }
+  },
+  "notes": "FAST=False, DGI 150 epochs, 3 seeds. Transductive: test-node features and edges are in the DGI graph, but their labels are not used during DGI training. SVD also sees all contracts (unsupervised). Fixed >= flagging bug (was >). XGB opcode only ablation: 283 opcode features, no GNN embedding."
 }
