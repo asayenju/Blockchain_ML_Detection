@@ -15,9 +15,20 @@ replays a stream of contracts through any of them.
 | `simulate_stream.py` | Streams contracts one at a time through a chosen model and flags malicious ones |
 | `test_simulate_stream.py` | Tests for the script |
 | `requirements.txt` | Libraries the script needs |
+| `experiments/` | The shared experiment protocol, the creator-split script and the results JSON files |
+| `results/` | Charts: confusion matrices, model metrics and the GNN comparison |
 | `papers/` | The Inspection-L paper and notes |
 
 Each model folder has a short README on how that model was built.
+
+## Quick start
+
+1. Do the [setup on a Mac](#setup-on-a-mac) below, once.
+2. Replay a stream through a model: `python simulate_stream.py random_forest --alerts-only`.
+3. Read the numbers in `experiments/results/` and the charts in `results/`.
+4. To retrain a model, follow [Retrain a model on Colab](#retrain-a-model-on-colab).
+
+The trained models are already in the repository, so you do not need to retrain anything to run the stream.
 
 ## Shared setup in every notebook
 
@@ -101,3 +112,51 @@ Results on the default held-out stream (1,525 contracts, 25 malicious):
 | `gnn` (XGBoost + GNN embedding) | 21 | 4 | 2 |
 | `random_forest` | 23 | 2 | 3 |
 | `linear_svm` | 21 | 4 | 0 |
+
+## Retrain a model on Colab
+
+The notebooks are heavy: running one on a laptop can freeze it. Run them on [Google Colab](https://colab.research.google.com).
+They download the dataset from Hugging Face and install their own libraries in the first cell.
+
+| Notebook | Colab runtime | What you get |
+|---|---|---|
+| `elliptic_hybrid_gnn/elliptic_hybrid_gnn.ipynb` | T4 GPU | `contract_model.zip` and `hybrid.json` |
+| `random_forest/random_forest.ipynb` | T4 GPU | `contract_random_forest_model.zip` and `rf.json` |
+| `linear_svm/linear_svm.ipynb` | CPU | `contract_linear_svm_model.zip` |
+
+1. In Colab, choose **File > Upload notebook** and pick the notebook from your clone, so you run your own copy.
+2. Choose **Runtime > Change runtime type** and select the runtime from the table.
+3. Choose **Runtime > Run all**. The GNN and SVM notebooks ask for Google Drive access near the start.
+4. Collect the outputs. The GNN and SVM notebooks copy their files to
+   `MyDrive/Blockchain_ML_Detection/<model folder>/` when they finish. The random forest notebook downloads `rf.json`
+   to your computer; its zip stays in Colab's file panel on the left, so download it from there before closing the
+   session, because Colab deletes the files when the session ends.
+5. Put each zip in its model folder, with the name in the table, replacing the old one. Put the JSON files in
+   `experiments/results/`.
+6. Check the new zip: `python simulate_stream.py <model> --delay 0 --alerts-only`.
+
+Each notebook has a `FAST` switch near the top. `FAST = True` runs one seed with a smaller search, for a quick test;
+the saved results use `FAST = False` (three seeds, 150 GNN training epochs).
+
+## Results
+
+`experiments/common_protocol.md` is the protocol every run follows: the same sampled contracts, the same split,
+seeds 0, 1 and 2, and a threshold picked on validation only. Each model writes its scores to
+`experiments/results/`: `hybrid.json` (XGBoost, with and without the GNN embedding), `rf.json` (random forest, with
+and without the GNN embedding) and `svm.json` (linear SVM). Each file has per-seed scores, their mean and standard
+deviation, and the split sizes.
+
+Average test scores over the three seeds (25 malicious contracts in the test set):
+
+| Model | Precision | Recall | F1 | PR-AUC |
+|---|---|---|---|---|
+| XGBoost + GNN | 0.957 | 0.853 | 0.902 | 0.976 |
+| XGBoost, opcodes only | 0.985 | 0.853 | 0.914 | 0.969 |
+| Linear SVM | 1.000 | 0.840 | 0.913 | 0.960 |
+| Random forest + GNN | 0.793 | 0.933 | 0.855 | 0.957 |
+| Random forest, opcodes only | 0.943 | 0.733 | 0.814 | 0.933 |
+
+One missed contract changes recall by 4 points, so treat small gaps as noise. The GNN embedding helps the random
+forest clearly and the XGBoost model very little. `experiments/creator_split.py` re-runs the models with contracts
+grouped by their creator, to test whether the scores come from memorising one deployer's near-copies. Its output file,
+`creator_split.json`, has not been produced yet.
